@@ -23,8 +23,8 @@
     "mock": false
   },
   "allowed_peers": [
-    "http://localhost:8081",
-    "http://[::1]:8082"
+    "https://carebenefits-oracle.vercel.app",
+    "https://careaccess-directory.vercel.app"
   ],
   "peer_policy": {
     "mode": "closed",

@@ -1,6 +1,6 @@
-export const DESK_ORIGIN = "http://127.0.0.1:8080";
-export const BENEFITS_ORIGIN = "http://localhost:8081";
-export const ACCESS_ORIGIN = "http://[::1]:8082";
+export const DESK_ORIGIN = "https://carerelay-desk.vercel.app";
+export const BENEFITS_ORIGIN = "https://carebenefits-oracle.vercel.app";
+export const ACCESS_ORIGIN = "https://careaccess-directory.vercel.app";
 export const RULES_VERSION = "1.0.0";
 export const VERIFIED_DATE = "2026-12-13";
 export const GLOBAL_DISCLAIMER = "CareRelay is an independent, unofficial informational screening tool built for the Open Agentic Web Challenge. It is NOT affiliated with CMS, HHS, VA, ACL, or New York State. Determinations (ELIGIBLE / BORDERLINE / INELIGIBLE) are deterministic estimates based on 2026 public .gov guidelines and do not constitute legal advice or an official agency determination. Always verify final eligibility with the administering agency or an accredited counselor (e.g., Eldercare Locator 1-800-677-1116, NY LDSS, or an accredited VA representative).";
