@@ -7,10 +7,12 @@ const patterns = [
   ['name_cue', /\b(?:my\s+)?(?:(?:mother|father|mom|dad)(?:['’]s\s+name)?|name)\s+is\s+[\p{L}.'’-]+(?:\s+[\p{L}.'’-]+)?/giu],
 ];
 
-export function detectPII(text, { knownNames = [] } = {}) {
+export function detectPII(text, { knownNames = [], excludeKinds = [] } = {}) {
+  const excluded = new Set(excludeKinds);
   const normalized = text.normalize('NFKC');
   const hits = [];
   function collect(kind, pattern) {
+    if (excluded.has(kind)) return;
     for (const match of normalized.matchAll(pattern)) {
       hits.push({ kind, start: match.index, end: match.index + match[0].length });
     }
@@ -23,8 +25,8 @@ export function detectPII(text, { knownNames = [] } = {}) {
   return hits.sort((a, b) => a.start - b.start || a.end - b.end);
 }
 
-export function redactText(text, { knownNames = [] } = {}) {
-  const hits = detectPII(text, { knownNames });
+export function redactText(text, { knownNames = [], excludeKinds = [] } = {}) {
+  const hits = detectPII(text, { knownNames, excludeKinds });
   if (!hits.length) return text;
   const normalized = text.normalize('NFKC');
   let output = '', cursor = 0;
@@ -45,15 +47,15 @@ export function redactText(text, { knownNames = [] } = {}) {
   return output + normalized.slice(cursor);
 }
 
-export function installTraceRedactor(engine, { getKnownNames = () => [] } = {}) {
+export function installTraceRedactor(engine, { getKnownNames = () => [], excludeKinds = [] } = {}) {
   const { trace } = engine;
   function clean(value, knownNames, nested = false) {
-    if (typeof value === 'string') return redactText(value, { knownNames });
+    if (typeof value === 'string') return redactText(value, { knownNames, excludeKinds });
     if (Array.isArray(value)) return value.map(item => clean(item, knownNames, true));
     if (!value || typeof value !== 'object') return value;
     // Preserve the event schema. Model-supplied argument keys can themselves contain PII.
     return Object.fromEntries(Object.entries(value).map(([key, item]) =>
-      [nested ? redactText(key, { knownNames }) : key, clean(item, knownNames, true)]));
+      [nested ? redactText(key, { knownNames, excludeKinds }) : key, clean(item, knownNames, true)]));
   }
   // Span state is retained before _emit dispatches the event to UI listeners.
   for (const method of ['start', 'update', 'end', 'note', '_emit']) {

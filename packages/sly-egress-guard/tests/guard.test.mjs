@@ -126,6 +126,10 @@ test('PII never reaches stored spans, live DOM events or exported trace', () => 
   for (const value of [live, [...trace.spans.values()], trace.events, trace.export()])
     assert.doesNotMatch(JSON.stringify(value), /alice|example\.com|Mira Example|Jon Sample/i);
   assert.equal(redactText('ﬁ Ａlice＠example.com', { knownNames: ['Alice'] }), 'fi [REDACTED:email]');
+  assert.equal(
+    redactText('Limit $1,836 for Mira Example (alice@example.com)', { knownNames: ['Mira Example'], excludeKinds: ['exact_amount'] }),
+    'Limit $1,836 for [REDACTED:known_name] ([REDACTED:email])',
+  );
 });
 
 test('redirect guard rejects raw and followed peer redirects without changing normal fetches', async () => {

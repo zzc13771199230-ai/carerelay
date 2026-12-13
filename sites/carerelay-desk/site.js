@@ -96,7 +96,9 @@ if (typeof document !== 'undefined') {
       const p = profile();
       return p?.name ? [p.name] : [];
     };
-    installTraceRedactor(engine, { getKnownNames });
+    // Public .gov thresholds returned by CareBenefits Oracle contain dollar amounts;
+    // private household amounts never enter chat/trace because raw input is locked and screen_local returns only a pointer.
+    installTraceRedactor(engine, { getKnownNames, excludeKinds: ['exact_amount'] });
     installWriteTrace(engine);
     const log = byId('log');
     const guard = document.querySelector('sly-egress-guard');
