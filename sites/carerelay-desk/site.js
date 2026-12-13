@@ -128,7 +128,7 @@ if (typeof document !== 'undefined') {
         status.setAttribute('role', confirmed ? 'status' : 'alert');
         byId('ns-msgs').append(status);
       });
-      return { text: redactText(result.text || '', { knownNames: getKnownNames() }) };
+      return { text: redactText(result.text || '', { knownNames: getKnownNames(), excludeKinds: ['exact_amount'] }) };
     });
     const selected = button('Run previewed command', () => {
       if (commands.has(select.value)) run(select.value);
