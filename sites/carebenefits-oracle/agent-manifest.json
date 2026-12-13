@@ -1,0 +1,76 @@
+{
+  "brand": "CareBenefits Oracle",
+  "networks": [
+    {
+      "name": "carebenefits_oracle",
+      "front_man": "benefits_front",
+      "hocon": "./carebenefits_oracle.network.json",
+      "description": "Review public benefit rules and fixed synthetic PACE cases.",
+      "tags": [
+        "agentified-website",
+        "care"
+      ],
+      "sample_queries": [
+        "Show PACE rules.",
+        "Review PACE_PENDING.",
+        "File a Medicaid application for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only listed partners after explicit consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "carebenefits_oracle",
+    "front_man": "benefits_front",
+    "available": false,
+    "reason": "Static site; no public MCP facade."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "carebenefits_oracle",
+        "front_man": "benefits_front",
+        "aliases": [
+          "carebenefits_oracle",
+          "benefits_front"
+        ],
+        "url": "carebenefits_oracle"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "theme": {
+    "primary": "#145349"
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_program_rules",
+      "screen_case"
+    ]
+  }
+}

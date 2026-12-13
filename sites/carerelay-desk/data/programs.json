@@ -1,0 +1,489 @@
+{
+  "schema_version": "1.0.0",
+  "project": "CareRelay",
+  "effective_year": 2026,
+  "verified_date": "2026-12-13",
+  "state_reference_baseline": {
+    "state_code": "NY",
+    "state_name": "New York",
+    "scope_note": "Federal programs (PACE, VA Aid & Attendance, OAA Title III-E NFCSP, and LIHEAP statutory ceiling) apply nationwide; Medicaid HCBS / MLTC and operational HEAP income tables are locked to New York State 2026 official .gov baselines so every calculation is deterministic and auditable. Users outside NY are shown federal baselines where applicable and directed to their state Medicaid/LIHEAP/AAA office."
+  },
+  "global_disclaimer": "CareRelay is an independent, unofficial informational screening tool built for the Open Agentic Web Challenge. It is NOT affiliated with CMS, HHS, VA, ACL, or New York State. Determinations (ELIGIBLE / BORDERLINE / INELIGIBLE) are deterministic estimates based on 2026 public .gov guidelines and do not constitute legal advice or an official agency determination. Always verify final eligibility with the administering agency or an accredited counselor (e.g., Eldercare Locator 1-800-677-1116, NY LDSS, or an accredited VA representative).",
+  "federal_poverty_guidelines_2026": {
+    "source_url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+    "source_pdf_url": "https://aspe.hhs.gov/sites/default/files/documents/b1bfa16b20ae9b89d525bc35de7c1643/detailed-guidelines-2026.pdf",
+    "verified_via": "direct_http_200",
+    "effective_year": 2026,
+    "contiguous_48_and_dc_annual_usd": {
+      "1": 15960,
+      "2": 21640,
+      "3": 27320,
+      "4": 33000,
+      "5": 38680,
+      "6": 44360,
+      "7": 50040,
+      "8": 55720,
+      "additional_person_increment": 5680
+    },
+    "alaska_annual_usd": {
+      "1": 19950,
+      "2": 27050,
+      "3": 34150,
+      "4": 41250,
+      "additional_person_increment": 7100
+    },
+    "hawaii_annual_usd": {
+      "1": 18360,
+      "2": 24890,
+      "3": 31420,
+      "4": 37950,
+      "additional_person_increment": 6530
+    }
+  },
+  "programs": [
+    {
+      "id": "pace",
+      "short_name": "PACE",
+      "official_name": "Program of All-Inclusive Care for the Elderly (PACE)",
+      "jurisdiction": "federal_with_ny_baseline",
+      "effective_period": "2026 (active federal CMS & NY MLTC/PACE statute)",
+      "official_sources": [
+        {
+          "label": "Medicare.gov — PACE Eligibility & Costs",
+          "url": "https://www.medicare.gov/health-drug-plans/health-plans/your-coverage-options/other-medicare-health-plans/PACE",
+          "verified_via": "direct_http_200"
+        },
+        {
+          "label": "Medicaid.gov — Program of All-Inclusive Care for the Elderly",
+          "url": "https://www.medicaid.gov/medicaid/long-term-services-supports/program-of-all-inclusive-care-for-elderly",
+          "verified_via": "search_index_of_gov_source"
+        },
+        {
+          "label": "NYS DOH — Managed Long Term Care / PACE",
+          "url": "https://www.health.ny.gov/health_care/managed_care/mltc/pace.htm",
+          "verified_via": "search_index_of_gov_source"
+        }
+      ],
+      "thresholds": {
+        "min_age": 55,
+        "requires_pace_service_area": true,
+        "requires_nursing_home_level_of_care": true,
+        "requires_safe_in_community_with_pace": true,
+        "ny_min_cbltss_days": 120,
+        "has_financial_eligibility_bar": false,
+        "cost_rules": {
+          "with_medicaid_monthly_premium_usd": 0,
+          "medicare_only_note": "No Medicaid: pays monthly long-term care premium plus Medicare Part D drug premium; $0 deductible/copay/co-insurance for PACE-team-approved services.",
+          "private_pay_note": "No Medicare or Medicaid: may pay full PACE monthly premium privately; $0 copay/deductible for approved services."
+        }
+      },
+      "verdict_rules": {
+        "eligible_if": "age >= 55 AND in_pace_service_area == true AND nursing_home_level_of_care == true AND safe_in_community_with_pace == true (plus expected CBLTSS need > 120 days in NY baseline)",
+        "borderline_if": "age >= 55 AND in_pace_service_area == true AND safe_in_community_with_pace == true AND (nursing_home_level_of_care is pending/unassessed OR adl_limitations >= 2 without formal state NFLOC certification yet, OR CBLTSS duration unknown)",
+        "ineligible_if": "age < 55 OR in_pace_service_area == false OR safe_in_community_with_pace == false OR state certified not needing nursing-home level of care",
+        "flip_scenarios": [
+          {
+            "field": "age",
+            "from": 54,
+            "to": 55,
+            "effect": "INELIGIBLE -> ELIGIBLE (when service area, NFLOC, and community safety are met)"
+          },
+          {
+            "field": "nursing_home_level_of_care",
+            "from": false,
+            "to": true,
+            "effect": "INELIGIBLE/BORDERLINE -> ELIGIBLE (state NFLOC certification is required)"
+          },
+          {
+            "field": "in_pace_service_area",
+            "from": false,
+            "to": true,
+            "effect": "INELIGIBLE -> ELIGIBLE (ZIP/county must be served by a participating PACE organization)"
+          }
+        ]
+      },
+      "required_documents": [
+        "Proof of age (age 55+ government ID or birth certificate)",
+        "Proof of residence inside a PACE organization's designated ZIP/county service area",
+        "State nursing home level of care (NFLOC) clinical assessment (in NY: Independent Assessor / UAS-NY assessment confirming >120-day CBLTSS need)",
+        "Medicare and/or Medicaid cards (if enrolled) for premium/cost-sharing coordination",
+        "Current medication list and primary physician medical summary for interdisciplinary care team intake"
+      ],
+      "official_disclaimer": "PACE availability varies by state and ZIP code. State clinical certification of nursing home level of care and safe community living assessment by the PACE interdisciplinary team are mandatory before enrollment.",
+      "next_action_channel": "Search participating PACE plans on Medicare.gov or contact your state Medicaid office / NY Medicaid Choice."
+    },
+    {
+      "id": "medicaid_hcbs_ny",
+      "short_name": "NY Medicaid HCBS / MLTC",
+      "official_name": "Medicaid Community-Based Long-Term Care / HCBS (New York State 2026 Non-MAGI Aged/Blind/Disabled Reference Baseline)",
+      "jurisdiction": "state_ny_baseline",
+      "state_code": "NY",
+      "effective_period": "2026 (effective January 1, 2026 per NYS DOH GIS 26 MA/05 & GIS 26 MA/03)",
+      "official_sources": [
+        {
+          "label": "NYS DOH GIS 26 MA/05 — 2026 Medicaid Income and Resource Levels",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma05.pdf",
+          "verified_via": "search_index_of_gov_source"
+        },
+        {
+          "label": "NYS DOH GIS 26 MA/05 Attachment 1 — 2026 Income and Resource Standards Chart",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma05_att1.pdf",
+          "verified_via": "search_index_of_gov_source"
+        },
+        {
+          "label": "NYS DOH — How to Apply for Medicaid (DOH-4220 & Supplement A)",
+          "url": "https://www.health.ny.gov/health_care/medicaid/how_do_i_apply.htm",
+          "verified_via": "search_index_of_gov_source"
+        },
+        {
+          "label": "NYS DOH — Managed Long Term Care (MLTC)",
+          "url": "https://www.health.ny.gov/health_care/managed_care/mltc/",
+          "verified_via": "search_index_of_gov_source"
+        }
+      ],
+      "thresholds": {
+        "category_gate": {
+          "min_age_aged_category": 65,
+          "or_certified_blind_or_disabled": true
+        },
+        "fpl_percentage_basis": 138,
+        "standard_monthly_unearned_income_disregard_usd": 20,
+        "monthly_countable_income_limit_usd": {
+          "1": 1836,
+          "2": 2489
+        },
+        "annual_income_reference_usd": {
+          "1": 22025,
+          "2": 29864
+        },
+        "countable_resource_limit_usd": {
+          "1": 33038,
+          "2": 44796
+        },
+        "requires_cbltss_over_120_days_or_nfloc": true,
+        "spenddown_or_pooled_trust_available_for_excess_income": true,
+        "exempt_assets_note": "Primary residence (subject to state home equity rules when applicable), one primary vehicle, basic household goods, and certain burial funds are generally excluded from countable resources."
+      },
+      "verdict_rules": {
+        "eligible_if": "(age >= 65 OR certified_disabled == true) AND monthly_countable_income <= limit_by_household_size(1:1836, 2:2489) AND countable_assets <= resource_limit(1:33038, 2:44796) AND (nursing_home_level_of_care == true OR cbltss_need_over_120_days == true)",
+        "borderline_if": "(age >= 65 OR certified_disabled == true) AND countable_assets <= resource_limit AND (monthly_countable_income > limit_by_household_size -> potential NY Medicaid Spend-Down / Excess Income Program or Pooled Supplemental Needs Trust pathway; OR clinical CBLTSS >120-day / UAS-NY assessment still pending)",
+        "ineligible_if": "(age < 65 AND certified_disabled == false) OR countable_assets > resource_limit OR (no long-term care / CBLTSS need for MLTC/HCBS)",
+        "flip_scenarios": [
+          {
+            "field": "monthly_countable_income_usd",
+            "from": 1900,
+            "to": 1836,
+            "effect": "BORDERLINE (Spend-Down / Pooled Trust needed) -> ELIGIBLE (1-person NY 2026 limit is $1,836/mo)"
+          },
+          {
+            "field": "countable_assets_usd",
+            "from": 35000,
+            "to": 33038,
+            "effect": "INELIGIBLE -> ELIGIBLE (1-person NY 2026 Non-MAGI resource limit is $33,038)"
+          }
+        ]
+      },
+      "required_documents": [
+        "Form DOH-4220 (Access NY Health Care / Medicaid Application)",
+        "Supplement A (Form DOH-5178A — required for aged 65+, blind, disabled, or long-term care applicants)",
+        "Proof of identity, age (65+ or disability certification), and New York State residency",
+        "Proof of all monthly income (Social Security award letter, pension statements, annuity/interest statements)",
+        "Recent bank and financial statements for all countable resources (checking, savings, stocks, bonds, life insurance cash value)",
+        "Medicare card (Part A/B) and any secondary health insurance cards",
+        "NY Independent Assessor (UAS-NY) clinical assessment for MLTC / HCBS CBLTSS (>120 days)"
+      ],
+      "official_disclaimer": "Financial figures reflect New York State 2026 Non-MAGI Medicaid standards (GIS 26 MA/05, 138% of 2026 HHS FPL). Spousal impoverishment protections, institutional look-back rules, and other states' Medicaid HCBS limits differ significantly (e.g., California reinstated 2026 Non-MAGI Medi-Cal asset limits at $130,000 for 1 person / $195,000 for 2 per DHCS).",
+      "next_action_channel": "Apply through your NY Local Department of Social Services (LDSS) or NYC Human Resources Administration (HRA) Medicaid Office."
+    },
+    {
+      "id": "liheap_ny_heap",
+      "short_name": "LIHEAP / NY HEAP",
+      "official_name": "Low Income Home Energy Assistance Program (LIHEAP — Federal 2026 Statutory Ceiling & New York 2026–2027 HEAP Baseline)",
+      "jurisdiction": "federal_with_ny_baseline",
+      "state_code": "NY",
+      "effective_period": "2026–2027 Season (NY Regular HEAP opened Nov 2, 2026 – Apr 16, 2027; Emergency opens Jan 4, 2027)",
+      "official_sources": [
+        {
+          "label": "HHS ACF — LIHEAP Statutory Program Overview",
+          "url": "https://www.acf.hhs.gov/ocs/low-income-home-energy-assistance-program-liheap",
+          "verified_via": "search_index_of_gov_source"
+        },
+        {
+          "label": "HHS ASPE — 2026 Federal Poverty Guidelines (150% FPG basis)",
+          "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
+          "verified_via": "direct_http_200"
+        },
+        {
+          "label": "NYS OTDA — 2026–2027 HEAP Desk Guide (26-LCM-27 Attachment 1 / LDSS-5005)",
+          "url": "https://otda.ny.gov/policy/directives/2026/LCM/26-LCM-27-Attachment-1.pdf",
+          "verified_via": "search_index_of_gov_source"
+        },
+        {
+          "label": "NYS OTDA — Home Energy Assistance Program (HEAP)",
+          "url": "https://otda.ny.gov/programs/heap/",
+          "verified_via": "search_index_of_gov_source"
+        }
+      ],
+      "thresholds": {
+        "federal_statutory_bounds": {
+          "floor_fpg_percent": 110,
+          "ceiling_rule": "greater_of_150_percent_fpg_or_60_percent_state_median_income",
+          "federal_150_percent_2026_fpg_monthly_usd": {
+            "1": 1995,
+            "2": 2705,
+            "3": 3415,
+            "4": 4125,
+            "5": 4835,
+            "6": 5545
+          }
+        },
+        "ny_2026_2027_gross_monthly_income_limits_usd": {
+          "tier_1_max": {
+            "1": 1729,
+            "2": 2344,
+            "3": 2959,
+            "4": 3575,
+            "5": 4190,
+            "6": 4805,
+            "7": 5421,
+            "8": 6036
+          },
+          "tier_2_max": {
+            "1": 3563,
+            "2": 4659,
+            "3": 5756,
+            "4": 6852,
+            "5": 7948,
+            "6": 9045,
+            "7": 9250,
+            "8": 9456
+          }
+        },
+        "categorical_income_eligibility": [
+          "SNAP",
+          "Federally funded Temporary Assistance (TA/PA)",
+          "Code A Supplemental Security Income (SSI)"
+        ],
+        "has_resource_asset_test_for_regular_heap": false,
+        "ny_regular_base_benefits_usd": {
+          "natural_gas_or_electric": 400,
+          "oil_kerosene_or_propane": 990,
+          "wood_pellets_coal_other": 700
+        },
+        "ny_addons_usd": {
+          "tier_1_income_addon": 61,
+          "vulnerable_member_addon_age_60_plus_or_under_6_or_disabled": 35
+        }
+      },
+      "verdict_rules": {
+        "eligible_if": "(receives_snap_or_ssi_code_a_or_ta == true) OR (gross_monthly_household_income <= ny_tier_2_max[household_size] in NY baseline; or <= federal_150_fpg_monthly[household_size] for nationwide federal floor/standard)",
+        "borderline_if": "non-NY household with gross_monthly_household_income > federal_150_fpg_monthly[household_size] AND <= estimated 60% SMI range (state-specific SMI table must be verified), OR NY household within $100 above Tier II max needing exact gross pay-period conversion verification (4.333333 weekly / 2.166666 biweekly)",
+        "ineligible_if": "not categorically eligible AND gross_monthly_household_income > applicable Tier II / state SMI ceiling",
+        "flip_scenarios": [
+          {
+            "field": "gross_monthly_household_income_usd",
+            "from": 3650,
+            "to": 3563,
+            "effect": "INELIGIBLE -> ELIGIBLE (1-person NY 2026–2027 HEAP Tier II cap is $3,563/mo)"
+          },
+          {
+            "field": "household_size",
+            "from": 1,
+            "to": 2,
+            "effect": "INELIGIBLE -> ELIGIBLE for $4,000/mo household (2-person NY Tier II cap rises to $4,659/mo)"
+          },
+          {
+            "field": "receives_snap_or_ssi",
+            "from": false,
+            "to": true,
+            "effect": "Categorically income-eligible for NY HEAP regardless of income table"
+          }
+        ]
+      },
+      "required_documents": [
+        "Proof of identity for all household members (driver's license, photo ID, birth certificate, or Social Security numbers)",
+        "Proof of current residence and heating/utility responsibility (current utility bill, fuel vendor statement, or lease)",
+        "Proof of gross monthly household income for the past 4 weeks (Social Security award letter, pension statements, pay stubs) OR proof of active SNAP / Code A SSI / TA",
+        "Utility shutoff notice or low fuel-tank statement (if applying for Emergency HEAP starting Jan 4, 2027)"
+      ],
+      "official_disclaimer": "LIHEAP income caps vary by state between 110% FPG and the greater of 150% FPG or 60% State Median Income. Operational limits above reflect New York 2026–2027 HEAP (OTDA 26-LCM-27 / LDSS-5005) while funds remain available; Emergency HEAP has separate resource/crisis rules.",
+      "next_action_channel": "Apply via myBenefits.ny.gov / NY Local Department of Social Services (or your state LIHEAP office via acf.hhs.gov)."
+    },
+    {
+      "id": "va_aid_attendance",
+      "short_name": "VA Aid & Attendance",
+      "official_name": "VA Veterans Pension / Survivors Pension with Aid and Attendance",
+      "jurisdiction": "federal",
+      "effective_period": "Dec 1, 2025 – Nov 30, 2026 (live published va.gov rate table verified 2026-12-13; annual Dec 1, 2026 COLA update should be re-checked on va.gov upon posting)",
+      "official_sources": [
+        {
+          "label": "VA.gov — Current Veterans Pension Rates (MAPR & Net Worth Limit)",
+          "url": "https://www.va.gov/pension/veterans-pension-rates/",
+          "verified_via": "direct_http_200"
+        },
+        {
+          "label": "VA.gov — Current Survivors Pension Rates",
+          "url": "https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/survivors-pension/rates/",
+          "verified_via": "direct_http_200"
+        },
+        {
+          "label": "VA.gov — Veterans Pension Eligibility",
+          "url": "https://www.va.gov/pension/eligibility/",
+          "verified_via": "search_index_of_gov_source"
+        },
+        {
+          "label": "VA.gov — Aid and Attendance & Housebound Allowance",
+          "url": "https://www.va.gov/pension/aid-attendance-housebound/",
+          "verified_via": "direct_http_200"
+        },
+        {
+          "label": "VA.gov — How to Apply for VA Pension",
+          "url": "https://www.va.gov/pension/how-to-apply/",
+          "verified_via": "direct_http_200"
+        }
+      ],
+      "thresholds": {
+        "net_worth_limit_usd": 163699,
+        "net_worth_formula": "countable_assets_usd + countable_annual_income_ivap_usd",
+        "asset_transfer_lookback_years": 3,
+        "exempt_assets": [
+          "Primary residence",
+          "Primary personal vehicle",
+          "Basic household items and appliances"
+        ],
+        "service_requirements": {
+          "requires_wartime_service_at_least_1_day": true,
+          "min_active_duty_days_pre_sep_8_1980": 90,
+          "min_active_duty_months_post_sep_7_1980": 24,
+          "requires_other_than_dishonorable_discharge": true
+        },
+        "age_or_disability_gate": {
+          "min_age": 65,
+          "or_permanent_total_disability_or_nursing_home_or_ssdi_ssi": true
+        },
+        "clinical_aa_gate_any_one_of": [
+          "Needs another person's help with daily activities (bathing, feeding, dressing, etc.)",
+          "Bedridden for a major portion of the day due to illness",
+          "Patient in a nursing home due to loss of physical or mental abilities",
+          "Severely limited eyesight (<= 5/200 corrected in both eyes or <= 5 degree visual field)"
+        ],
+        "mapr_annual_usd_aid_and_attendance": {
+          "veteran_no_dependents": 29093,
+          "veteran_one_dependent": 34488,
+          "two_married_veterans_both_aa": 46143,
+          "two_married_veterans_one_aa_one_housebound": 38350,
+          "surviving_spouse_no_dependents": 18697,
+          "surviving_spouse_one_dependent": 22304,
+          "each_additional_dependent_child": 2984
+        },
+        "mapr_annual_usd_basic_pension_for_5pct_ume_floor": {
+          "veteran_no_dependents": 17441,
+          "veteran_one_dependent": 22839,
+          "surviving_spouse_no_dependents": 11699,
+          "surviving_spouse_one_dependent": 15311
+        },
+        "ume_deduction_rule": {
+          "deductible_threshold_percent_of_basic_mapr": 5,
+          "formula": "deductible_ume = max(0, annual_unreimbursed_medical_expenses - 0.05 * basic_mapr); ivap = max(0, gross_annual_income - deductible_ume); estimated_annual_pension = max(0, aa_mapr - ivap)"
+        }
+      },
+      "verdict_rules": {
+        "eligible_if": "wartime_veteran_or_surviving_spouse == true AND (age >= 65 OR permanent_disability == true) AND meets_aa_clinical_criteria == true AND (countable_assets + ivap) <= 163699 AND ivap < applicable_aa_mapr",
+        "borderline_if": "wartime_veteran_or_surviving_spouse == true AND (age >= 65 OR permanent_disability == true) AND meets_aa_clinical_criteria == true AND (gross_annual_income >= applicable_aa_mapr BEFORE deducting unreimbursed medical/care expenses, OR (countable_assets + gross_annual_income) > 163699 without UME entered yet, OR DD-214 / VA Form 21-2680 physician exam pending)",
+        "ineligible_if": "wartime_veteran_or_surviving_spouse == false OR (age < 65 AND permanent_disability == false) OR meets_aa_clinical_criteria == false OR (countable_assets + ivap) > 163699 OR ivap >= applicable_aa_mapr after valid UME deduction",
+        "flip_scenarios": [
+          {
+            "field": "annual_unreimbursed_care_expenses_usd",
+            "from": 0,
+            "to": 18000,
+            "effect": "INELIGIBLE/BORDERLINE -> ELIGIBLE for single veteran earning $36,000/yr (deductible UME = $18,000 - $872.05 = $17,127.95 -> IVAP drops to $18,872.05 < $29,093 MAPR -> est. ~$10,221/yr pension!)"
+          },
+          {
+            "field": "wartime_veteran_or_surviving_spouse",
+            "from": false,
+            "to": true,
+            "effect": "INELIGIBLE -> ELIGIBLE (requires qualifying wartime active-duty service or surviving spouse status)"
+          }
+        ]
+      },
+      "required_documents": [
+        "DD-214 (Certificate of Release or Discharge from Active Duty) or military service records",
+        "VA Form 21P-527EZ (Veterans Pension) or VA Form 21P-534EZ (Survivors Pension)",
+        "VA Form 21-2680 (Examination for Housebound Status or Permanent Need for Regular Aid and Attendance, completed by a physician)",
+        "VA Form 21-0779 (if care recipient resides in a nursing home)",
+        "VA Form 21P-8416 (Medical Expense Report) + receipts for unreimbursed in-home care, adult day care, or facility expenses",
+        "Income statements, bank/investment asset records, and marriage/death certificates (for surviving spouse)"
+      ],
+      "official_disclaimer": "Rates reflect the official live VA.gov table for Dec 1, 2025 – Nov 30, 2026 ($163,699 net worth limit). Annual COLA adjustments effective Dec 1, 2026 may increase limits once published on va.gov. Veterans cannot receive Aid & Attendance and Housebound simultaneously. A 3-year asset-transfer look-back applies.",
+      "next_action_channel": "File online via VA.gov or work free-of-charge with a VA-accredited VSO / representative."
+    },
+    {
+      "id": "oaa_title_iiie_nfcsp",
+      "short_name": "OAA Title III-E (NFCSP)",
+      "official_name": "Older Americans Act Title III-E — National Family Caregiver Support Program (NFCSP)",
+      "jurisdiction": "federal",
+      "effective_period": "2026 (active federal Older Americans Act Title III-E statute)",
+      "official_sources": [
+        {
+          "label": "ACL.gov — National Family Caregiver Support Program (Title III-E)",
+          "url": "https://acl.gov/programs/support-caregivers/national-family-caregiver-support-program",
+          "verified_via": "search_index_of_gov_source"
+        },
+        {
+          "label": "ACL Eldercare Locator (Official Federal AAA Referral Portal)",
+          "url": "https://eldercare.acl.gov/",
+          "verified_via": "direct_http_200"
+        }
+      ],
+      "thresholds": {
+        "has_income_means_test": false,
+        "has_asset_means_test": false,
+        "min_caregiver_age_adult_family": 18,
+        "eligible_care_tracks": {
+          "track_a_older_adult_min_age": 60,
+          "track_b_alzheimers_or_dementia_any_age": true,
+          "track_c_older_relative_caregiver_min_age": 55
+        },
+        "respite_and_supplemental_functional_gate": {
+          "min_adl_limitations_for_60_plus_respite": 2,
+          "or_cognitive_or_dementia_impairment": true
+        },
+        "five_core_services": [
+          "Information to caregivers about available services",
+          "Assistance in gaining access to services",
+          "Individual counseling, support groups, and caregiver training",
+          "Respite care (temporary relief for family caregivers)",
+          "Supplemental services (limited basis, e.g., assistive devices or minor home modifications)"
+        ],
+        "priority_targeting_note": "No income or asset cap disqualifies a caregiver; agencies prioritize older adults and caregivers with greatest social and economic need (especially low-income)."
+      },
+      "verdict_rules": {
+        "eligible_if": "has_unpaid_family_caregiver_18_plus == true AND ((care_recipient_age >= 60 AND (adl_limitations >= 2 OR has_dementia_or_cognitive_impairment == true)) OR has_dementia_or_cognitive_impairment == true)",
+        "borderline_if": "has_unpaid_family_caregiver_18_plus == true AND care_recipient_age >= 60 AND adl_limitations < 2 AND has_dementia_or_cognitive_impairment == false (ELIGIBLE for free information, navigation, counseling & training, but does not yet meet the 2+ ADL / cognitive threshold typically required for funded respite hours)",
+        "ineligible_if": "has_unpaid_family_caregiver_18_plus == false OR (care_recipient_age < 60 AND has_dementia_or_cognitive_impairment == false AND not older-relative kinship track)",
+        "flip_scenarios": [
+          {
+            "field": "adl_limitations",
+            "from": 1,
+            "to": 2,
+            "effect": "BORDERLINE (core counseling/navigation only) -> ELIGIBLE for full NFCSP respite care & supplemental services"
+          },
+          {
+            "field": "has_dementia_or_cognitive_impairment",
+            "from": false,
+            "to": true,
+            "effect": "INELIGIBLE (if age < 60) or BORDERLINE -> ELIGIBLE at any age under OAA Title III-E Alzheimer's/related disorders track"
+          }
+        ]
+      },
+      "required_documents": [
+        "No tax returns, bank statements, or asset verification required (federally prohibited from means-testing)",
+        "Basic caregiver intake contact details with local Area Agency on Aging (AAA)",
+        "Care recipient age confirmation (60+) or physician/clinical note if qualifying under age 60 for Alzheimer's/related dementia",
+        "Brief ADL / functional need intake screen if requesting funded respite care hours"
+      ],
+      "official_disclaimer": "While Title III-E has no federal income or asset limit, local Area Agencies on Aging manage annual funding caps, waitlists, and priority targeting for greatest social/economic need, and may invite voluntary cost-sharing contributions.",
+      "next_action_channel": "Contact the federal Eldercare Locator at https://eldercare.acl.gov/ or 1-800-677-1116 to connect with your local Area Agency on Aging (NY: NY Connects / aging.ny.gov)."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+[
+  {
+    "serviceId": "day-queens",
+    "label": "Orchard Day Club",
+    "borough": "Queens",
+    "service": "DAY",
+    "access": "STEP_FREE",
+    "simulation": true,
+    "sourceUrl": "https://eldercare.acl.gov/",
+    "slots": [
+      {
+        "slotId": "day-queens-1",
+        "label": "Tuesday 10 AM ET (simulation)",
+        "version": 1
+      },
+      {
+        "slotId": "day-queens-2",
+        "label": "Thursday 2 PM ET (simulation)",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "serviceId": "day-bronx",
+    "label": "Riverbend Day Center",
+    "borough": "Bronx",
+    "service": "DAY",
+    "access": "LIFT",
+    "simulation": true,
+    "sourceUrl": "https://eldercare.acl.gov/",
+    "slots": [
+      {
+        "slotId": "day-bronx-1",
+        "label": "Tuesday 10 AM ET (simulation)",
+        "version": 1
+      },
+      {
+        "slotId": "day-bronx-2",
+        "label": "Thursday 2 PM ET (simulation)",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "serviceId": "respite-brooklyn",
+    "label": "Garden Respite House",
+    "borough": "Brooklyn",
+    "service": "RESPITE",
+    "access": "STEP_FREE",
+    "simulation": true,
+    "sourceUrl": "https://eldercare.acl.gov/",
+    "slots": [
+      {
+        "slotId": "respite-brooklyn-1",
+        "label": "Tuesday 10 AM ET (simulation)",
+        "version": 1
+      },
+      {
+        "slotId": "respite-brooklyn-2",
+        "label": "Thursday 2 PM ET (simulation)",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "serviceId": "respite-manhattan",
+    "label": "Elm Respite Room",
+    "borough": "Manhattan",
+    "service": "RESPITE",
+    "access": "LIFT",
+    "simulation": true,
+    "sourceUrl": "https://eldercare.acl.gov/",
+    "slots": [
+      {
+        "slotId": "respite-manhattan-1",
+        "label": "Tuesday 10 AM ET (simulation)",
+        "version": 1
+      },
+      {
+        "slotId": "respite-manhattan-2",
+        "label": "Thursday 2 PM ET (simulation)",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "serviceId": "transit-staten",
+    "label": "Harbor Shuttle",
+    "borough": "Staten Island",
+    "service": "TRANSIT",
+    "access": "LIFT",
+    "simulation": true,
+    "sourceUrl": "https://eldercare.acl.gov/",
+    "slots": [
+      {
+        "slotId": "transit-staten-1",
+        "label": "Tuesday 10 AM ET (simulation)",
+        "version": 1
+      },
+      {
+        "slotId": "transit-staten-2",
+        "label": "Thursday 2 PM ET (simulation)",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "serviceId": "transit-queens",
+    "label": "Meadow Low-Floor Shuttle",
+    "borough": "Queens",
+    "service": "TRANSIT",
+    "access": "STEP_FREE",
+    "simulation": true,
+    "sourceUrl": "https://eldercare.acl.gov/",
+    "slots": [
+      {
+        "slotId": "transit-queens-1",
+        "label": "Tuesday 10 AM ET (simulation)",
+        "version": 1
+      },
+      {
+        "slotId": "transit-queens-2",
+        "label": "Thursday 2 PM ET (simulation)",
+        "version": 1
+      }
+    ]
+  },
+  {
+    "serviceId": "day-brooklyn",
+    "label": "Birch Day Group",
+    "borough": "Brooklyn",
+    "service": "DAY",
+    "access": "ANY",
+    "simulation": true,
+    "sourceUrl": "https://eldercare.acl.gov/",
+    "slots": [
+      {
+        "slotId": "day-brooklyn-1",
+        "label": "Tuesday 10 AM ET (simulation)",
+        "version": 1
+      },
+      {
+        "slotId": "day-brooklyn-2",
+        "label": "Thursday 2 PM ET (simulation)",
+        "version": 1
+      }
+    ]
+  }
+]

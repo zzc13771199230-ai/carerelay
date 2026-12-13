@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "careaccess_directory",
+      "front_man": "access_front",
+      "aliases": [
+        "careaccess_directory",
+        "access_front"
+      ],
+      "url": "careaccess_directory"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

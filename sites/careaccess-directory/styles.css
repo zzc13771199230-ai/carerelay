@@ -1,0 +1,15 @@
+@import "./lib/base.css";
+#agent-app .ns-inputbar { display:none!important }
+#tasks button { font-size:.95rem }
+.filters { align-items:end; margin:1rem 0 }
+.filters label { flex:1 1 14rem }
+#count { padding:.6rem; color:var(--green); font-weight:600 }
+#services article { display:flex; flex-direction:column; gap:.65rem }
+#services h3 { margin:0; font:600 1.45rem Georgia,serif }
+#services .badge { align-self:flex-start; margin-bottom:auto }
+#services button { text-align:left; margin-top:.4rem }
+#services small { display:block; color:inherit }
+#kid { background:var(--mint); padding:.7rem; border-radius:6px }
+#receipt { border-left:6px solid var(--green) }
+#receipts .row { justify-content:space-between; border-top:1px solid var(--line); padding:.8rem 0 }
+#problem { color:#942a19 }

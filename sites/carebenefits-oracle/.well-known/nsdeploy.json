@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "carebenefits_oracle",
+      "front_man": "benefits_front",
+      "aliases": [
+        "carebenefits_oracle",
+        "benefits_front"
+      ],
+      "url": "carebenefits_oracle"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

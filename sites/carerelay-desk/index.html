@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>CareRelay Desk · New York care</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#145349"/><path d="M9 23 24 10l15 13M14 22v14h20V22" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/><path d="M24 31c-15-8 0-13 0-7 0-6 15-1 0 7" fill="#ffcf84"/></svg>CareRelay Desk</div>
+  <nav aria-label="Sections"><a href="#vault">Profile</a><a href="#results">Benefits</a><a href="#guard">Consent</a><a href="#verify">Receipts</a><a href="#assistant">Assistant</a></nav>
+</div></header>
+<main>
+
+<div class="hero">
+  <div class="row"><span class="badge">Local Zero-Key Workbench</span><span class="badge pending" id="mode">BYOK Federated Runtime · Optional</span></div>
+  <h1>CareRelay Desk</h1>
+  <p>Private Household Screening · Federated Open Agentic Web (MVP 0.3)</p>
+  <div class="notice"><strong>The zero-key workbench runs 100% locally.</strong> Your household profile stays in browser memory. With BYOK, your selected AI provider receives public task text and tool results. Each partner request needs your approval.</div>
+  <p class="muted">Unofficial NY/Federal informational screening reference — not legal advice or official agency determination.</p>
+</div>
+
+<section id="vault" aria-labelledby="vault-title">
+  <div class="eyebrow">01 / Private profile · sly_data Vault</div>
+  <h2 id="vault-title">Start with a household</h2>
+  <div id="presets" class="row"><button class="secondary" id="reset">Reset</button></div>
+  <div class="columns">
+    <div class="private panel">
+      <div class="eyebrow">MEM-ONLY · BLOCKED FROM PEERS</div>
+      <h3>Private details</h3>
+      <p>Use fictional contact details to try the leak test. These fields never affect the screening.</p>
+      <div id="contacts"></div>
+      <p class="muted">Reset clears this profile and its checklist. Closing the page clears them too.</p>
+    </div>
+    <div class="panel">
+      <div class="row spread"><h3>New York screening</h3>
+        <label>As of <select id="asOf"><option>2026-12-13</option><option value="2026-11-15">2026-11-15 · Historical</option></select></label>
+      </div>
+      <div class="fields" id="inputs"></div>
+      <details id="more"><summary>Care needs, HEAP and VA details</summary>
+        <div class="fields" id="extra"></div>
+        <p class="note">Try the VA 5% UME calculation with Demo Preset 2. Select 2026-11-15 and set annual unreimbursed expenses to 0. Then try the VA flip below.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="eyebrow">02 / Local screening · 2026 .gov rules</div>
+  <h2>Five benefit checks</h2>
+  <p>Eligible means the selected checks passed. Borderline needs manual review. A flip changes one hypothetical input. Always give agencies accurate information.</p>
+  <div id="outcome" role="status"></div>
+  <div id="cards" class="grid"></div>
+  <details><summary>Snapshot and screening limits</summary><div id="provenance"></div></details>
+  <a id="oracle">Open CareBenefits Oracle for the full rules ↗</a>
+</section>
+
+<section id="guard" class="panel">
+  <div class="eyebrow">03 / Outbound privacy · Local rehearsal</div>
+  <h2>Review a partner request</h2>
+  <p>Nothing leaves this page during the rehearsal. Only an exact public command can pass. Even a service preference can be sensitive.</p>
+  <div class="split">
+    <div><label>Public command<select id="command"></select></label>
+      <div class="row"><button id="preview">Preview again</button><button class="secondary" id="attack">Simulate PII Leak Attack</button></div>
+    </div>
+    <div class="paper"><h3>Consent Card</h3><div id="decision" role="status"></div></div>
+  </div>
+  <sly-egress-guard></sly-egress-guard>
+</section>
+
+<section id="verify" class="panel">
+  <div class="eyebrow">04 / Signed intent · ECDSA P-256</div>
+  <h2>Check a visit receipt</h2>
+  <p>Import a signed simulation from <a id="directory">CareAccess Directory ↗</a> or try an example generated in this tab. A valid signature alone cannot prove agency identity.</p>
+  <div class="split">
+    <div><div class="field-label"><strong>Import receipt JSON</strong></div>
+      <div class="file-row"><label class="button secondary" for="file">Choose JSON file</label><input type="file" accept=".json,application/json" id="file" class="sr-only"><span id="file-name" class="muted">No file selected</span></div>
+      <label>Or paste JSON<textarea id="json" spellcheck="false" rows="5" maxlength="65536" autocomplete="off"></textarea></label>
+    </div>
+    <div>
+      <label>Directory fingerprint (kid) · optional<input id="pin" autocomplete="off" spellcheck="false"></label>
+      <p class="muted">Use a fingerprint copied independently from Directory. Without it the key is unpinned.</p>
+      <div class="row"><button id="check">Verify signature</button><button class="secondary" id="sample">Generate local sample</button>
+        <button class="secondary" id="tamper">Flip 1 Byte (Tamper Test)</button></div>
+      <p id="validity" role="status">Waiting for a receipt</p>
+    </div>
+  </div>
+</section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <div class="eyebrow">Open Agentic Web · BYOK</div>
+  <h2 id="assistant-heading">Run a public task</h2>
+  <p>Your selected AI provider receives chat messages and tool results. Keep personal details out of chat. Provider charges may apply.</p>
+  <p id="assistant-status" role="status">Connecting the optional assistant…</p>
+  
+  <p>Use only the buttons below. A VISIT request is a simulation. Review and confirm at CareAccess Directory before any intent is signed.</p>
+  <div class="row" id="tasks"></div>
+  <p id="log" role="status">No partner request yet.</p>
+  <div id="agent-app" inert>
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">CareRelay Desk · Independent NY reference · No official decisions or real reservations</div></footer>
+</body></html>

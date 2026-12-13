@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "careaccess_directory",
+  "front_man": "access_front",
+  "available": false,
+  "reason": "Static site; no public MCP facade."
+}

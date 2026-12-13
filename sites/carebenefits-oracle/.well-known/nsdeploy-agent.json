@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "carebenefits_oracle",
+  "front_man": "benefits_front",
+  "available": false,
+  "reason": "Static site; no public MCP facade."
+}

@@ -1,0 +1,10 @@
+{
+  "name": "carerelay",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "prepare:local": "node scripts/prepare.mjs --env local",
+    "test:core": "node --test \"packages/sly-egress-guard/tests/*.test.mjs\" \"shared/tests/*.test.mjs\"",
+    "test:all": "node --test"
+  }
+}

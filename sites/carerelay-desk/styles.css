@@ -1,0 +1,31 @@
+@import "./lib/base.css";
+.hero h1 { margin-top:.75rem }
+.notice { max-width:92ch; padding:1rem 1.3rem; border-left:5px solid var(--green); background:var(--mint) }
+.columns,.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:1rem; margin-top:1.25rem }
+.split { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10.8rem),1fr)); gap:.75rem; margin:.8rem 0; align-items:end }
+.fields label,#contacts label { font-size:.92rem }
+.fields input,.fields select { font-size:1rem }
+#contacts label,.split label { margin-bottom:1rem }
+.private { background:#edf5f0; border-top:5px solid var(--green) }
+.spread { justify-content:space-between }
+#asOf { width:auto; display:inline-block }
+#cards { grid-template-columns:repeat(2,minmax(0,1fr)); margin:1rem 0 }
+#cards article { border-top:4px solid var(--green) }
+#cards article.changed { outline:3px solid var(--amber); outline-offset:2px }
+#cards h3 { margin:0; font-family:Georgia,serif; font-size:1.22rem }
+#cards .spread { flex-wrap:nowrap; align-items:flex-start; gap:.6rem }
+#cards .badge { flex:none }
+#cards label { display:flex; align-items:center; gap:.45rem; font-weight:400; padding:.4rem 0 }
+#cards code { font-size:.87rem; color:#465951 }
+.flip,.paper { background:#f2f6f2; padding:1rem; margin:.9rem 0; border-radius:10px }
+.flip p { margin-top:0 }
+#decision pre,#json { font:1rem/1.4 Consolas,monospace }
+#validity,#log,#outcome { font-weight:650; padding:.55rem 0 }
+#validity.ELIGIBLE,#validity.error { padding:.6rem .9rem; border-radius:10px }
+.file-row { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; margin:.35rem 0 1rem }
+.file-row .button { min-height:44px; padding:.5rem 1rem }
+#agent-app .ns-inputbar { display:none!important }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height:max(480px,21rem) }
+#tasks button { font-size:.95rem }
+@media(max-width:900px){ .columns,.split,#cards { grid-template-columns:minmax(0,1fr) } }

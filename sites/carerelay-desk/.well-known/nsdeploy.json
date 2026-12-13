@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "carerelay_desk",
+      "front_man": "desk_front",
+      "aliases": [
+        "carerelay_desk",
+        "desk_front"
+      ],
+      "url": "carerelay_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

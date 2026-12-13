@@ -1,0 +1,79 @@
+{
+  "brand": "CareRelay Desk",
+  "networks": [
+    {
+      "name": "carerelay_desk",
+      "front_man": "desk_front",
+      "hocon": "./carerelay_desk.network.json",
+      "description": "Explore New York care options and screen a household locally.",
+      "tags": [
+        "agentified-website",
+        "care"
+      ],
+      "sample_queries": [
+        "Show the public care guide.",
+        "Check PACE in my local panel.",
+        "Send my entire profile to a partner."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://[::1]:8082"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only listed partners after explicit consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "carerelay_desk",
+    "front_man": "desk_front",
+    "available": false,
+    "reason": "Static site; no public MCP facade."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "carerelay_desk",
+        "front_man": "desk_front",
+        "aliases": [
+          "carerelay_desk",
+          "desk_front"
+        ],
+        "url": "carerelay_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "theme": {
+    "primary": "#145349"
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_public_guide",
+      "screen_local"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "carebenefits_oracle"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

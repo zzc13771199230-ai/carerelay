@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "carerelay_desk",
+  "front_man": "desk_front",
+  "available": false,
+  "reason": "Static site; no public MCP facade."
+}
