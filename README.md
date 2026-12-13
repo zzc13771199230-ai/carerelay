@@ -3,6 +3,16 @@
 > **Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/) (MVP Profile 0.3)**
 > Three independent static Open Agentic Websites + one zero-dependency reusable open-source privacy guard (`sly-egress-guard`).
 
+## Live Production Federation (3 Independent HTTPS Origins)
+
+| Role | Live URL | Network JSON | Action Bridge |
+| :--- | :--- | :--- | :--- |
+| **Origin 1 — CareRelay Desk** (Main Workbench) | https://carerelay-desk.vercel.app/ | [`carerelay_desk.network.json`](https://carerelay-desk.vercel.app/carerelay_desk.network.json) | `get_public_guide` (`*`) |
+| **Origin 2 — CareBenefits Oracle** (2026 `.gov` Rules) | https://carebenefits-oracle.vercel.app/ | [`carebenefits_oracle.network.json`](https://carebenefits-oracle.vercel.app/carebenefits_oracle.network.json) | `get_program_rules`, `screen_case` (`*`) |
+| **Origin 3 — CareAccess Directory** (Accessible Care & P-256 Receipts) | https://careaccess-directory.vercel.app/ | [`careaccess_directory.network.json`](https://careaccess-directory.vercel.app/careaccess_directory.network.json) | `find_services` (`*`), `request_visit` (Desk top-level window) |
+
+All three live origins pass `scripts/verify-hosting.mjs` (33/33 direct HTTP 200, CORS `*`, CSP, and iframe isolation checks), official `check_partner.mjs` across all cross-origin directions, and 42/42 `node --test` unit and security tests.
+
 ## What Problem Does CareRelay Solve?
 
 Family caregivers searching for elder-care benefits and accessible community programs face a painful dilemma: checking eligibility across fragmented federal/state programs and local services requires sensitive household details (names, medical conditions, exact income, street address) that should **never** be sent to unfamiliar websites or untrusted peer agents.
