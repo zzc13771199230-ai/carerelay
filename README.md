@@ -5,6 +5,8 @@
 
 ## Live Production Federation (3 Independent HTTPS Origins)
 
+- **1:45 Real-Voice Demo Video (YouTube)**: https://youtu.be/WkxmdxWKV8c
+
 | Role | Live URL | Network JSON | Action Bridge |
 | :--- | :--- | :--- | :--- |
 | **Origin 1 — CareRelay Desk** (Main Workbench) | https://carerelay-desk.vercel.app/ | [`carerelay_desk.network.json`](https://carerelay-desk.vercel.app/carerelay_desk.network.json) | `get_public_guide` (`*`) |
