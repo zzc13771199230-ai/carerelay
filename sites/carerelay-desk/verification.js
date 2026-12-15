@@ -23,7 +23,7 @@ export function setupVerification(catalog) {
   let sampleKid;
   let revision = 0;
   function show(text, style = '') {
-    status.className = style;
+    status.className = style ? 'badge ' + style : '';
     status.textContent = text;
   }
   async function verify(tamper = false) {

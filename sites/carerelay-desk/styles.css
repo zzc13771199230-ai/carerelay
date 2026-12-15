@@ -1,31 +1,90 @@
 @import "./lib/base.css";
-.hero h1 { margin-top:.75rem }
-.notice { max-width:92ch; padding:1rem 1.3rem; border-left:5px solid var(--green); background:var(--mint) }
-.columns,.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:1rem; margin-top:1.25rem }
-.split { grid-template-columns:repeat(2,minmax(0,1fr)) }
-.fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10.8rem),1fr)); gap:.75rem; margin:.8rem 0; align-items:end }
-.fields label,#contacts label { font-size:.92rem }
-.fields input,.fields select { font-size:1rem }
-#contacts label,.split label { margin-bottom:1rem }
-.private { background:#edf5f0; border-top:5px solid var(--green) }
+
+#mode { color:var(--muted); font-size:.95rem }
+div.hero {
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items:center;
+  gap:1.5rem 4%;
+}
+.hero .lead { margin-top:1.2rem; max-width:44ch }
+.actions { gap:1rem 1.5rem; margin-top:1.6rem; font-weight:700 }
+.hero img {
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:19rem;
+  object-fit:cover;
+  border-radius:24px;
+  box-shadow:0 10px 28px rgba(27, 107, 92, 0.08);
+}
 .spread { justify-content:space-between }
-#asOf { width:auto; display:inline-block }
-#cards { grid-template-columns:repeat(2,minmax(0,1fr)); margin:1rem 0 }
-#cards article { border-top:4px solid var(--green) }
-#cards article.changed { outline:3px solid var(--amber); outline-offset:2px }
-#cards h3 { margin:0; font-family:Georgia,serif; font-size:1.22rem }
-#cards .spread { flex-wrap:nowrap; align-items:flex-start; gap:.6rem }
-#cards .badge { flex:none }
-#cards label { display:flex; align-items:center; gap:.45rem; font-weight:400; padding:.4rem 0 }
-#cards code { font-size:.87rem; color:#465951 }
-.flip,.paper { background:#f2f6f2; padding:1rem; margin:.9rem 0; border-radius:10px }
-.flip p { margin-top:0 }
-#decision pre,#json { font:1rem/1.4 Consolas,monospace }
-#validity,#log,#outcome { font-weight:650; padding:.55rem 0 }
-#validity.ELIGIBLE,#validity.error { padding:.6rem .9rem; border-radius:10px }
-.file-row { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; margin:.35rem 0 1rem }
-.file-row .button { min-height:44px; padding:.5rem 1rem }
-#agent-app .ns-inputbar { display:none!important }
-#agent-app.ns-composed-app [data-ns-slot="chat"] { height:max(480px,21rem) }
-#tasks button { font-size:.95rem }
-@media(max-width:900px){ .columns,.split,#cards { grid-template-columns:minmax(0,1fr) } }
+.vault-heading { margin-bottom:1.5rem }
+#presets button:not(#reset) { background:#fff; color:var(--green) }
+#presets button:not(#reset):hover { background:var(--mist); color:var(--deep) }
+#reset { margin-inline-start:1.5rem; border-color:var(--line); color:var(--muted) }
+#reset:hover { background:var(--mist); border-color:var(--muted) }
+.columns, .split {
+  display:grid;
+  grid-template-columns:minmax(17rem, 31%) minmax(0, 1fr);
+  gap:clamp(1rem, 2.2vw, 1.65rem);
+}
+.private { background:var(--mist) }
+.private p { color:var(--muted) }
+.private p:last-child { margin-bottom:0 }
+.privacy { display:flex; gap:.5rem; align-items:center; margin-block:.7rem 1rem; color:var(--deep); font-weight:600 }
+.privacy svg { flex:none; width:1.15rem; height:1.15rem }
+.screening .spread label { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; min-width:0 }
+#asOf { width:auto; margin:0 }
+.fields { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1.1rem; margin:1.5rem 0; align-items:end }
+.fields label { min-width:0 }
+#contacts label, .split label { margin-bottom:1rem }
+#more { border-top:1px solid var(--line) }
+#more summary { padding-top:1rem }
+#outcome { font-weight:700; margin-block:1.5rem 1rem; color:var(--deep); font-variant-numeric:tabular-nums }
+#cards article.changed { border-color:var(--gold) }
+#cards .row { gap:.7rem 1rem }
+#cards label { display:flex; align-items:flex-start; gap:.7rem; font-weight:400; padding:.55rem 0; cursor:pointer }
+#cards input { margin-top:.22rem }
+#cards code { color:var(--muted) }
+#cards .rule-details { border-top:1px solid var(--line) }
+.flip { margin-top:.65rem; border-radius:16px }
+.flip p { margin:0 0 .9rem }
+.flip button:not(.secondary) { background:var(--amber); border-color:var(--amber) }
+.flip button:hover { background:#622D04; border-color:#622D04; color:#fff }
+#provenance { margin-bottom:1rem }
+#oracle { display:inline-block; padding-block:.6rem }
+.split { grid-template-columns:repeat(2, minmax(0, 1fr)); margin-top:1.6rem }
+#command { margin-block:.7rem 1.5rem; font-family:ui-monospace, Consolas, monospace }
+.paper h3 { padding-bottom:.85rem; border-bottom:1px solid var(--line); margin-bottom:1rem }
+#decision pre { color:var(--ink); background:var(--mist); border-radius:14px; padding:.85rem }
+.file-row { display:flex; align-items:center; gap:.9rem; flex-wrap:wrap; margin:.5rem 0 1rem }
+.file-row .button { margin:0; font-size:1.0625rem; font-weight:700 }
+.file-row:has(:focus-visible) .button { outline:3px solid var(--deep); outline-offset:4px }
+#json, #pin { font:.95rem/1.65 ui-monospace, Consolas, monospace }
+#json { resize:vertical; min-height:9rem; background:var(--cloud) }
+#validity { margin:1.25rem 0 0; font-weight:700 }
+
+@media (min-width:68rem) {
+  #inputs { grid-template-columns:repeat(6, minmax(0,1fr)) }
+  #inputs label { grid-column:span 2 }
+  #inputs label:nth-last-child(-n+4) { grid-column:span 3 }
+}
+@media (max-width:58rem) {
+  .columns, .split { grid-template-columns:minmax(0,1fr) }
+  #presets { width:100% }
+  #reset { margin-inline-start:auto }
+}
+@media (max-width:48rem) {
+  div.hero { grid-template-columns:minmax(0,1fr) }
+  .hero img { min-height:0; height:auto }
+  .hero .lead { margin-top:1rem }
+  .actions { margin-top:1.25rem }
+}
+@media (max-width:36rem) {
+  #mode { display:block; width:100% }
+  #presets button, #guard .row button, #verify .row button { width:100% }
+  #reset { width:auto; margin-top:.6rem; margin-inline-start:auto }
+  .fields { grid-template-columns:minmax(0,1fr) }
+  #command { padding-inline-start:.55rem }
+}

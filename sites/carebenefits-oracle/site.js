@@ -16,7 +16,7 @@ function thresholds(values) {
 }
 
 const provenance = el('details');
-provenance.append(el('summary', 'Verified ' + VERIFIED_DATE + ' · SHA-256 snapshot and scope'),
+provenance.append(el('summary', 'Verified ' + VERIFIED_DATE + ' · About these rules and the data file'),
   el('code', RULES_SHA256), el('p', GLOBAL_DISCLAIMER));
 byId('snapshot').append(provenance);
 
@@ -25,22 +25,25 @@ for (const [id, { profile, asOf }] of Object.entries(SYNTHETIC_CASES)) {
   const pending = profile.nursing_home_level_of_care === 'unknown';
   const card = button('', () => {
     for (const other of byId('cases').children) other.setAttribute('aria-pressed', String(other === card));
-    const note = pending ? 'Confirm the pending care certification to match PACE 55.'
-      : profile.age === 54 ? 'Change only age from 54 to 55 to pass this screen.'
-      : 'One year above the first case. With certification pending, this case needs manual review.';
-    byId('comparison').textContent = result.reasonCodes.join(' · ') + ' — ' + note;
+    const note = pending ? 'At 55, this person still needs approval for nursing home level care.'
+      : profile.age === 54 ? 'At 54, this person is one year below the minimum age of 55.'
+      : 'At 55, this person meets the age requirement and passes all five checks.';
+    const details = el('details');
+    details.append(el('summary', 'Example details and rule codes'),
+      el('p', 'All three people live in the service area, can stay safely at home with support and expect 121 days of care.'),
+      el('code', [id, result.verdict, ...result.reasonCodes].join(' · ')));
+    byId('comparison').replaceChildren(el('p', note), details);
   });
-  card.append(el('strong', id.replace('_', ' ')), el('small', 'Age ' + profile.age + ' · NFLOC ' + (pending ? 'pending' : 'confirmed')),
-    el('span', result.verdict, 'badge ' + result.verdict));
+  card.append(el('strong', id.replace('_', ' ')), el('small', 'Age ' + profile.age + ' · Care approval ' + (pending ? 'pending' : 'confirmed')),
+    el('span', { ELIGIBLE: 'Eligible', BORDERLINE: 'Needs review', INELIGIBLE: 'Not a match' }[result.verdict], 'badge ' + result.verdict));
   byId('cases').append(card);
 }
 byId('cases').firstElementChild.click();
 
-for (const [i, program] of snapshot.programs.entries()) {
+for (const program of snapshot.programs) {
   const card = el('article');
   const heading = el('div');
-  heading.append(el('div', '0' + (i + 1) + ' / 05', 'eyebrow'), el('h3', program.short_name),
-    el('p', program.effective_period), sources(program));
+  heading.append(el('h3', program.short_name), sources(program));
   const rules = el('div');
   const table = el('details');
   table.append(el('summary', 'View all thresholds'), thresholds(program.thresholds));
@@ -48,7 +51,9 @@ for (const [i, program] of snapshot.programs.entries()) {
   const list = el('ul');
   for (const item of program.required_documents) list.append(el('li', item));
   docs.append(el('summary', 'Documents to prepare'), list);
-  rules.append(el('strong', program.official_name), el('p', program.official_disclaimer), table, docs);
+  const scope = el('details');
+  scope.append(el('summary', 'Dates and limits'), el('p', program.effective_period), el('p', program.official_disclaimer));
+  rules.append(el('p', program.official_name), scope, table, docs);
   card.append(heading, rules);
   byId('cards').append(card);
 }

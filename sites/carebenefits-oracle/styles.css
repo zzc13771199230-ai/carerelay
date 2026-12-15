@@ -1,13 +1,36 @@
 @import "./lib/base.css";
-#agent-app .ns-inputbar { display:none!important }
-#tasks button { font-size:.95rem }
-#cases button { text-align:left; background:white; color:var(--ink); padding:1.1rem; border:2px solid var(--line) }
-#cases button[aria-pressed=true] { background:var(--mint); border-color:var(--green) }
-#cases strong { font:600 1.55rem Georgia,serif; display:block; color:var(--green) }
-#cases small { display:block; margin:.6rem 0 }
-#comparison { color:var(--green); font-weight:600; padding:.5rem 0 }
-#cards article { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:1.2rem; margin:1rem 0 }
-#cards dl { margin:0 }
-#cards dt { font-weight:600; margin-top:.5rem }
-#cards dd { margin-left:.8rem }
-@media(max-width:760px){ #cards article { grid-template-columns:1fr } }
+
+#cases {
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:1rem;
+  margin-top:1.5rem;
+}
+#cases button {
+  text-align:left;
+  background:#fff;
+  color:var(--ink);
+  padding:var(--pad);
+  border:1.5px solid var(--edge);
+  border-radius:20px;
+}
+#cases button:hover { border-color:var(--green); background:var(--cloud); color:var(--ink) }
+#cases button[aria-pressed="true"] {
+  background:#fff;
+  border-color:var(--green);
+  box-shadow:inset 0 0 0 2px var(--green), var(--shadow);
+}
+#cases strong { display:block; font-size:1.3rem; line-height:1.3; letter-spacing:-.02em }
+#cases small { display:block; font-weight:400; margin:.6rem 0 1rem }
+#comparison { margin:1.25rem 0 0 }
+#comparison p { margin:0; font-weight:600 }
+#rules .note { margin:1rem 0 1.5rem }
+#snapshot { margin-top:.75rem }
+#cards article { grid-template-columns:minmax(0, 1fr) minmax(0, 1.1fr) }
+#cards details { border-top:1px solid var(--line) }
+#cards dl { margin:0 0 1rem }
+#cards dt { font-weight:600; margin-top:.7rem }
+#cards dd { margin-left:1rem; color:var(--muted) }
+@media (max-width:48rem) {
+  #cases, #cards article { grid-template-columns:minmax(0, 1fr) }
+}

@@ -86,8 +86,10 @@ if (typeof document !== 'undefined') {
     const hits = detectPII(text, { knownNames: p.name ? [p.name] : [] });
     const brief = validateBrief({ peerOrigin: commands.get(select.value), requestText: text }, routes);
     const kinds = [...new Set(hits.map(hit => hit.kind))];
-    card.replaceChildren(el('strong', 'BLOCKED (' + (kinds.length ? 'PII' : brief.reason) + ')', 'badge error'),
-      el('p', kinds.join(' · ')), el('small', 'Values hidden. No information was sent.'));
+    const details = el('details');
+    details.append(el('summary', 'What was blocked'), el('code', kinds.join(' · ') || brief.reason));
+    card.replaceChildren(el('strong', 'BLOCKED', 'badge error BLOCKED'),
+      el('p', 'Personal details are hidden. Nothing was sent.'), details);
   };
   preview();
 
@@ -112,7 +114,7 @@ if (typeof document !== 'undefined') {
     };
     const tasks = byId('tasks');
     const keyed = engine.byokKey && engine.byokKey !== 'demo';
-    byId('mode').textContent = 'BYOK Federated Runtime · ' + (keyed ? 'Ready' : 'Needs key');
+    byId('mode').textContent = keyed ? 'AI assistant ready' : 'AI assistant optional';
     const shortcuts = new Map([
       ['Public guide', 'Show the public care guide.'],
       ['Check PACE locally', localCommand],

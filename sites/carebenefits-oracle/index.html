@@ -10,36 +10,35 @@
 </head>
 <body>
 <header><div class="wrap">
-  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#145349"/><path d="M9 23 24 10l15 13M14 22v14h20V22" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/><path d="M24 31c-15-8 0-13 0-7 0-6 15-1 0 7" fill="#ffcf84"/></svg>CareBenefits Oracle</div>
+  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#1B6B5C"/><path d="M9 23 24 10l15 13M14 22v14h20V22" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/><path d="M24 31c-15-8 0-13 0-7 0-6 15-1 0 7" fill="#FBB44A"/></svg><span>CareBenefits Oracle</span></div>
   <nav aria-label="Sections"><a href="#lab">PACE cases</a><a href="#rules">Program rules</a><a href="#assistant">Assistant</a></nav>
 </div></header>
 <main>
 
-<div class="hero">
-  <div class="eyebrow">New York &amp; federal reference · 2026</div>
-  <h1>Explore five care benefits</h1>
-  <p>Compare sample PACE cases, check the rules and follow each source back to its agency. No key or personal details needed.</p>
-  <div class="note">Unofficial NY/Federal informational screening reference — not legal advice or official agency determination</div>
+<div class="hero reference">
+  <h1>Check New York care benefit rules.</h1>
+  <div>
+    <p class="lead">Compare PACE examples and find official sources for five programs. No personal details needed.</p>
+    <p class="fine-print">This guide cannot decide eligibility. Check with the agency before you apply.</p>
+  </div>
 </div>
 <section id="lab">
-  <h2>Synthetic PACE comparison</h2>
-  <p>All three cases live in a service area, can stay safely at home with support and expect 121 days of care. Select a case to see what changes.</p>
-  <div class="grid" id="cases"></div>
-  <p id="comparison" role="status"></p>
+  <h2>Compare three PACE examples</h2>
+  <p>Choose an example to see how age and care approval affect the result.</p>
+  <div id="cases"></div>
+  <div id="comparison" class="panel" role="status"></div>
 </section>
 <section id="rules">
-  <div class="eyebrow">Public .gov sources</div>
   <h2>Program rules</h2>
   <div id="snapshot"></div>
-  <p class="note">VA rates expired on 2026-11-30. Use this table for historical comparisons only. Confirm updated rates with VA.</p>
+  <p class="note">VA rates expired on 2026-11-30. Use these figures only for past dates. Ask VA for current rates.</p>
   <div id="cards"></div>
 </section>
-<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-  <div class="eyebrow">Open Agentic Web · BYOK</div>
-  <h2 id="assistant-heading">Ask about rules or a synthetic case</h2>
-  <p>Choose a public rule or a fictional PACE case. Your AI provider receives the task and tool results. Provider charges may apply.</p>
-  <p id="assistant-status" role="status">Connecting the optional assistant…</p>
-  
+<section id="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask about rules or an example</h2>
+  <p>Choose a rule or a sample PACE case. Your AI provider receives the question and results and may charge you.</p>
+  <p id="assistant-status" role="status">Connecting to the assistant…</p>
+
   <div id="tasks" class="row" role="group" aria-label="Public rules and PACE cases"></div>
   <div id="agent-app" inert>
     <div data-ns-slot="header"></div>
@@ -48,5 +47,5 @@
   </div>
 </section>
 </main>
-<footer><div class="wrap">CareBenefits Oracle · Independent NY reference · No official decisions or real reservations</div></footer>
+<footer><div class="wrap">CareBenefits Oracle · Independent guide · No official decisions or bookings</div></footer>
 </body></html>

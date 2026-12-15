@@ -10,50 +10,49 @@
 </head>
 <body>
 <header><div class="wrap">
-  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#145349"/><path d="M9 23 24 10l15 13M14 22v14h20V22" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/><path d="M24 31c-15-8 0-13 0-7 0-6 15-1 0 7" fill="#ffcf84"/></svg>CareAccess Directory</div>
+  <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#1B6B5C"/><path d="M9 23 24 10l15 13M14 22v14h20V22" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/><path d="M24 31c-15-8 0-13 0-7 0-6 15-1 0 7" fill="#FBB44A"/></svg><span>CareAccess Directory</span></div>
   <nav aria-label="Sections"><a href="#directory">Services</a><a href="#saved">Receipts</a><a href="#device">Device key</a><a href="#assistant">Assistant</a></nav>
 </div></header>
 <main>
 
-<div class="hero">
-  <div class="eyebrow">New York · Community care</div>
-  <h1>Find an accessible visit</h1>
-  <p>Compare day programs, respite care and transportation. Choose a time to try a signed visit intent on this device.</p>
-  <div class="note">Simulation only · No fee, real reservation or provider contact. The services and times are fictional. For real assistance, visit <a href="https://eldercare.acl.gov/">Eldercare Locator ↗</a>.</div>
+<div class="hero reference">
+  <h1>Find accessible care in New York.</h1>
+  <div>
+    <p class="lead">Compare day programs, respite care and rides. Pick a sample time to practice signing a visit request.</p>
+    <p class="fine-print">These examples are fictional. No fees, bookings or calls to providers. For real help, visit <a href="https://eldercare.acl.gov/">Eldercare Locator ↗</a>.</p>
+  </div>
 </div>
 <section id="directory">
-  <h2>Explore services</h2>
+  <h2>Choose a service and time</h2>
   <div class="row filters">
     <label>Service<select id="service"><option value="DAY">Day programs</option><option value="RESPITE">Respite care</option><option value="TRANSIT">Transportation</option></select></label>
     <label>Accessibility<select id="access"><option value="ANY">Any access</option><option value="STEP_FREE">Step-free</option><option value="LIFT">Lift available</option></select></label>
     <span role="status" id="count"></span>
   </div>
   <p id="problem" role="alert"></p>
-  <div class="grid" id="services"></div>
-  <p class="muted">Versions apply only to this browser. Other devices may show a different version.</p>
+  <div id="services"></div>
+  <p class="muted">Times and versions may differ on other devices.</p>
 </section>
-<section class="panel" id="receipt" hidden aria-live="polite"></section>
-<section class="panel" id="saved">
-  <h2>Saved receipts on this device</h2>
+<section id="receipt" hidden aria-live="polite"></section>
+<section id="saved">
+  <h2>Receipts on this device</h2>
   <div id="receipts" aria-live="polite">Loading receipts…</div>
 </section>
-<section class="panel" id="device">
-  <div class="eyebrow">Device key · ECDSA P-256</div>
-  <h2>Pair your receipt</h2>
-  <p>Copy this public key fingerprint (kid) directly from this page into <a id="desk">CareRelay Desk</a> to check which device signed your receipt.</p>
-  <div class="row"><code id="kid">Loading device key…</code><button id="copy" disabled>Copy kid</button><span role="status" id="copied"></span></div>
+<section id="device">
+  <h2>Check which key signed a receipt</h2>
+  <p>Copy this device’s key fingerprint (kid) into <a id="desk">CareRelay Desk</a> to check your receipt.</p>
+  <div class="row panel"><code id="kid">Loading device key…</code><button id="copy" class="accent" disabled>Copy kid</button><span role="status" id="copied"></span></div>
 </section>
 <dialog id="review" aria-labelledby="review-title">
   <h2 id="review-title">Review simulated visit</h2>
   <div id="details"></div>
   <form method="dialog"><button value="cancel" autofocus>Cancel</button><button id="approve" value="confirm">Confirm simulated intent</button></form>
 </dialog>
-<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-  <div class="eyebrow">Open Agentic Web · BYOK</div>
-  <h2 id="assistant-heading">Ask about services and visit times</h2>
-  <p>Choose a public search or review a simulated visit. Signing requires your confirmation. Your AI provider receives the task and tool results. Provider charges may apply.</p>
-  <p id="assistant-status" role="status">Connecting the optional assistant…</p>
-  
+<section id="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask about services and times</h2>
+  <p>Only you can confirm a simulated visit. Your AI provider receives your request and results and may charge you.</p>
+  <p id="assistant-status" role="status">Connecting to the assistant…</p>
+
   <div id="tasks" class="row" role="group" aria-label="Public service tasks"></div>
   <div id="agent-app" inert>
     <div data-ns-slot="header"></div>
@@ -62,5 +61,5 @@
   </div>
 </section>
 </main>
-<footer><div class="wrap">CareAccess Directory · Independent NY reference · No official decisions or real reservations</div></footer>
+<footer><div class="wrap">CareAccess Directory · Independent guide · No official decisions or bookings</div></footer>
 </body></html>
